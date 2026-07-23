@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:QuoteOfTheDay.ViewModels"
+             x:Class="QuoteOfTheDay.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Home"
+             BackgroundColor="#F8F9FA">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="20">
+
+			<!-- Header -->
+			<VerticalStackLayout Spacing="4" Margin="0,10,0,5">
+				<Label Text="Quote of the Day"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#212529"
+                       HorizontalOptions="Center" />
+				<Label Text="A little inspiration for your day"
+                       FontSize="14"
+                       TextColor="#6C757D"
+                       HorizontalOptions="Center" />
+			</VerticalStackLayout>
+
+			<!-- Category Chips -->
+			<ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+				<HorizontalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Categories}">
+					<BindableLayout.ItemTemplate>
+						<DataTemplate x:DataType="x:String">
+							<Button Text="{Binding .}"
+                                    CornerRadius="20"
+                                    HeightRequest="36"
+                                    FontSize="13"
+                                    Padding="16,0"
+                                    BackgroundColor="#E9ECEF"
+                                    TextColor="#495057"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=SelectCategoryCommand}"
+                                    CommandParameter="{Binding .}" />
+						</DataTemplate>
+					</BindableLayout.ItemTemplate>
+				</HorizontalStackLayout>
+			</ScrollView>
+
+			<!-- Main Quote Card -->
+			<Border StrokeShape="RoundRectangle 16"
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    Margin="0,10">
+				<Border.Shadow>
+					<Shadow Brush="#000000" Offset="0,4" Radius="10" Opacity="0.08" />
+				</Border.Shadow>
+
+				<VerticalStackLayout Padding="24" Spacing="16">
+					<!-- Category Badge -->
+					<Border HorizontalOptions="Start"
+                            BackgroundColor="#EEF2FF"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            Padding="10,4">
+						<Label Text="{Binding CurrentQuote.Category}"
+                               TextColor="#4F46E5"
+                               FontSize="12"
+                               FontAttributes="Bold"/>
+					</Border>
+
+					<!-- Quote Text -->
+					<Label Text="{Binding CurrentQuote.Text, StringFormat='&quot;{0}&quot;'}"
+                           FontSize="20"
+                           LineBreakMode="WordWrap"
+                           TextColor="#1F2937"
+                           FontAttributes="Italic"
+                           LineHeight="1.3" />
+
+					<!-- Author -->
+					<Label Text="{Binding CurrentQuote.Author, StringFormat='— {0}'}"
+                           FontSize="15"
+                           TextColor="#4B5563"
+                           FontAttributes="Bold"
+                           HorizontalOptions="End" />
+
+					<BoxView HeightRequest="1" Color="#F3F4F6" Margin="0,8" />
+
+					<!-- Actions -->
+					<Grid ColumnDefinitions="*,*">
+						<Button Grid.Column="0"
+                                Text="{Binding CurrentQuote.IsFavorite, Converter={x:Null}, TargetNullValue='♡ Favorite'}"
+                                Command="{Binding ToggleFavoriteCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="#4F46E5"
+                                FontAttributes="Bold" />
+
+						<Button Grid.Column="1"
+                                Text="↗ Share"
+                                Command="{Binding ShareQuoteCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="#4F46E5"
+                                FontAttributes="Bold" />
+					</Grid>
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Refresh Button -->
+			<Button Text="⟳ New Quote"
+                    Command="{Binding RefreshQuoteCommand}"
+                    BackgroundColor="#4F46E5"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Margin="0,10,0,0"/>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>

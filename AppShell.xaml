@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="QuoteOfTheDay.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:QuoteOfTheDay.Views"
+       Shell.TabBarBackgroundColor="White"
+       Shell.TabBarTitleColor="#4F46E5"
+       Shell.TabBarUnselectedColor="#9CA3AF">
+
+	<TabBar>
+		<Tab Title="Home">
+			<ShellContent Title="Home" ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
+		</Tab>
+		<Tab Title="Favorites">
+			<ShellContent Title="Favorites" ContentTemplate="{DataTemplate views:FavoritesPage}" Route="FavoritesPage" />
+		</Tab>
+	</TabBar>
+</Shell>

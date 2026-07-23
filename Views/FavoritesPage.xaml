@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:QuoteOfTheDay.ViewModels"
+             xmlns:models="clr-namespace:QuoteOfTheDay.Models"
+             x:Class="QuoteOfTheDay.Views.FavoritesPage"
+             x:DataType="vm:FavoritesViewModel"
+             Title="Favorites"
+             BackgroundColor="#F8F9FA">
+
+	<Grid>
+		<!-- Empty State -->
+		<VerticalStackLayout IsVisible="{Binding IsEmpty}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="12"
+                             Padding="30">
+			<Label Text="♡" FontSize="48" HorizontalOptions="Center" TextColor="#9CA3AF" />
+			<Label Text="No favorite quotes yet"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#374151"
+                   HorizontalOptions="Center" />
+			<Label Text="Save quotes that inspire you and find them here."
+                   FontSize="14"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+		</VerticalStackLayout>
+
+		<!-- List of Favorites -->
+		<CollectionView ItemsSource="{Binding Favorites}"
+                        IsVisible="{Binding IsEmpty, Converter={x:Null}, TargetNullValue=True}">
+			<CollectionView.ItemTemplate>
+				<DataTemplate x:DataType="models:Quote">
+					<Grid Padding="16,8">
+						<Border StrokeShape="RoundRectangle 12" BackgroundColor="White" StrokeThickness="0">
+							<Border.Shadow>
+								<Shadow Brush="#000000" Offset="0,2" Radius="6" Opacity="0.05" />
+							</Border.Shadow>
+							<VerticalStackLayout Padding="16" Spacing="8">
+								<Label Text="{Binding Category}" FontSize="11" TextColor="#4F46E5" FontAttributes="Bold" />
+								<Label Text="{Binding Text, StringFormat='&quot;{0}&quot;'}" FontSize="15" TextColor="#1F2937" FontAttributes="Italic" />
+								<Label Text="{Binding Author, StringFormat='— {0}'}" FontSize="13" TextColor="#4B5563" HorizontalOptions="End" FontAttributes="Bold" />
+
+								<Grid ColumnDefinitions="*,*" Margin="0,8,0,0">
+									<Button Grid.Column="0" Text="Remove"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}}, Path=RemoveFavoriteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent" TextColor="#EF4444" FontSize="12" HeightRequest="36" />
+									<Button Grid.Column="1" Text="Share"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}}, Path=ShareQuoteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent" TextColor="#4F46E5" FontSize="12" HeightRequest="36" />
+								</Grid>
+							</VerticalStackLayout>
+						</Border>
+					</Grid>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+	</Grid>
+</ContentPage>
